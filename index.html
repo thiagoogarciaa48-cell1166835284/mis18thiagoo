@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis 18 - Thiago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #070709;
+      --card-bg: rgba(18, 18, 22, 0.82);
+      --silver-light: #ffffff;
+      --silver-mid: #d4d7dd;
+      --silver-dark: #8a909a;
+      --border-silver: rgba(212, 215, 221, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--silver-mid);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #sparkle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #16171d 0%, #050507 100%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .envelope-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 1px solid var(--border-silver);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      box-shadow: 0 0 35px rgba(255, 255, 255, 0.08);
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 255, 255, 0.08); }
+      50% { transform: scale(1.05); box-shadow: 0 0 45px rgba(220, 225, 235, 0.22); }
+    }
+
+    .silver-text {
+      background: linear-gradient(135deg, #ffffff 0%, #c7ccd4 45%, #f5f7fa 70%, #8f96a3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      line-height: 1.1;
+    }
+
+    .serif-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .btn-silver {
+      margin-top: 24px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, #e6e9ef 0%, #aeb4be 50%, #f2f4f8 100%);
+      color: #09090b;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-silver:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border-silver);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--silver-light);
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 1.8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #ffffff;
+    }
+
+    #music-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-silver);
+      background: rgba(15, 15, 20, 0.85);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 40px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-silver);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .big-18 {
+      font-family: 'Cinzel', serif;
+      font-size: 5.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 8px 0;
+    }
+
+    .divider {
+      height: 1px;
+      width: 70%;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    }
+
+    /* Galería de Fotos */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      background: #121217;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 6px;
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .time-box small {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--silver-dark);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-silver);
+      background: rgba(10, 10, 14, 0.9);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #121217;
+      border: 1px solid var(--border-silver);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .alias-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 16px 0;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="sparkle-canvas"></canvas>
+
+  <button id="music-toggle" title="Activar/Silenciar música">🔇</button>
+
+  <div id="welcome-overlay">
+    <div class="envelope-ring">
+      <span class="serif-title silver-text" style="font-size: 2rem; font-weight: 700;">18</span>
+    </div>
+    <p class="serif-title" style="font-size: 0.8rem; color: var(--silver-dark);">Estás invitado a celebrar</p>
+    <h1 class="script-title silver-text" id="welcome-name" style="margin-top: 8px;">Thiago</h1>
+    <button class="btn-silver" id="enter-btn">ABRIR INVITACIÓN</button>
+  </div>
+
+  <main>
+    <!-- Portada -->
+    <section class="card">
+      <p class="serif-title" style="font-size: 0.78rem; color: var(--silver-dark);">¡Estás Invitado!</p>
+      <div class="big-18 silver-text">18</div>
+      <h2 class="script-title silver-text" id="host-name">Thiago</h2>
+      <div class="divider"></div>
+      <p style="font-size: 0.92rem; line-height: 1.6; color: var(--silver-mid);">
+        Hay momentos en la vida que merecen ser celebrados a lo grande. Te espero para compartir una noche única e inolvidable.
+      </p>
+    </section>
+
+    <!-- Cuenta regresiva -->
+    <section class="card">
+      <h3 class="serif-title silver-text" style="font-size: 1rem;">Falta muy poco</h3>
+      <div class="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>Días</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+      </div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section class="card">
+      <h3 class="serif-title silver-text" style="font-size: 1.05rem;">Momentos</h3>
+      <div class="divider"></div>
+      <div class="photo-grid">
+        <div class="photo-frame">
+          <img src="WhatsApp Image 2026-11-29 at 13.41.56 (1).jpeg" alt="Foto 1 de Thiago" />
+        </div>
+        <div class="photo-frame">
+          <img src="WhatsApp Image 2.jpeg" alt="Foto 2 de Thiago" />
+        </div>
+        <div class="photo-frame">
+          <img src="WhatsApp Image 2026-11-29 at 13.41.57 (1).jpeg" alt="Foto 3 de Thiago" />
+        </div>
+        <div class="photo-frame">
+          <img src="WhatsApp Image 2026-11-29 at 13.41.57.jpeg" alt="Foto 4 de Thiago" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuándo y Dónde -->
+    <section class="card">
+      <h3 class="serif-title silver-text" style="font-size: 1.05rem;">¿Cuándo y Dónde?</h3>
+      <div class="divider"></div>
+      <p style="font-weight: 600; color: #ffffff; font-size: 1rem;" id="event-date-text">Sábado 16 de Enero</p>
+      <p style="font-size: 0.9rem; margin-top: 4px;" id="event-time-text">20:30 hs</p>
+      <div class="divider"></div>
+      <p style="font-weight: 600; color: #ffffff;" id="venue-name">Ricardo Rojas</p>
+      <p style="font-size: 0.85rem; color: var(--silver-dark); margin-top: 4px;" id="venue-address">Sarmiento 1921 - Ricardo Rojas</p>
+      <a id="maps-link" href="#" target="_blank" class="btn-outline">VER EN GOOGLE MAPS</a>
+    </section>
+
+    <!-- Dress Code -->
+    <section class="card">
+      <h3 class="serif-title silver-text" style="font-size: 1.05rem;">Dress Code</h3>
+      <div class="divider"></div>
+      <p style="font-weight: 600; color: #ffffff; letter-spacing: 1px;">ELEGANTE SPORT</p>
+      <p style="font-size: 0.85rem; color: var(--silver-dark); margin-top: 6px;">
+        Sugerencia: ¡Ven con tu mejor look para brillar toda la noche!
+      </p>
+    </section>
+
+    <!-- Confirmación de asistencia -->
+    <section class="card">
+      <h3 class="serif-title silver-text" style="font-size: 1.05rem;">Confirmar Asistencia</h3>
+      <p style="font-size: 0.82rem; color: var(--silver-dark); margin-top: 6px;">
+        Por favor confirma tu presencia antes del <span id="rsvp-deadline">27 de Diciembre</span>
+      </p>
+      <form id="rsvp-form">
+        <input type="text" id="guest-name" placeholder="Tu nombre y apellido" required />
+        <select id="guest-attendance">
+          <option value="¡Sí, confirmo mi asistencia!">¡Sí, ahí estaré!</option>
+          <option value="Lamentablemente no podré asistir">No podré asistir</option>
+        </select>
+        <input type="text" id="guest-song" placeholder="¿Qué canción no puede faltar? (Opcional)" />
+        <button type="submit" class="btn-silver" style="width: 100%; margin-top: 8px;">ENVIAR POR WHATSAPP</button>
+      </form>
+    </section>
+
+    <!-- Regalo / Alias -->
+    <section class="card">
+      <h3 class="serif-title silver-text" style="font-size: 1.05rem;">Regalo</h3>
+      <div class="divider"></div>
+      <p style="font-size: 0.88rem; line-height: 1.6;">
+        Tu presencia es mi mejor regalo, pero si deseas tener un detalle conmigo puedes hacerlo aquí:
+      </p>
+      <button type="button" id="open-alias-btn" class="btn-outline">VER DATOS BANCARIOS / ALIAS</button>
+    </section>
+  </main>
+
+  <!-- Modal Alias -->
+  <div class="modal" id="alias-modal">
+    <div class="modal-content">
+      <h3 class="serif-title silver-text" style="font-size: 1rem;">Datos para Regalo</h3>
+      <p style="font-size: 0.82rem; color: var(--silver-dark); margin-top: 8px;">Toca el botón para copiar el Alias</p>
+      <div class="alias-box" id="alias-text">thiago.garcia.leonel</div>
+      <button type="button" class="btn-silver" id="copy-alias-btn" style="margin-top: 6px; width: 100%;">COPIAR ALIAS</button>
+      <button type="button" class="btn-outline" id="close-alias-btn" style="width: 100%;">CERRAR</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN DE LA FIESTA DE THIAGO
+    // ==========================================
+    const CONFIG_FIESTA = {
+      nombre: "Thiago",
+      fechaISO: "2027-01-16T20:30:00",
+      fechaTexto: "Sábado 16 de Enero",
+      horaTexto: "20:30 hs",
+      salon: "Ricardo Rojas",
+      direccion: "Sarmiento 1921 - Ricardo Rojas",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Sarmiento+1921+Ricardo+Rojas+Buenos+Aires",
+      fechaLimiteConfirmacion: "27 de Diciembre",
+      whatsappNumero: "5491166835284",
+      aliasBancario: "thiago.garcia.leonel"
+    };
+
+    // Cargar datos en pantalla
+    document.getElementById("welcome-name").textContent = CONFIG_FIESTA.nombre;
+    document.getElementById("host-name").textContent = CONFIG_FIESTA.nombre;
+    document.getElementById("event-date-text").textContent = CONFIG_FIESTA.fechaTexto;
+    document.getElementById("event-time-text").textContent = CONFIG_FIESTA.horaTexto;
+    document.getElementById("venue-name").textContent = CONFIG_FIESTA.salon;
+    document.getElementById("venue-address").textContent = CONFIG_FIESTA.direccion;
+    document.getElementById("maps-link").href = CONFIG_FIESTA.googleMapsUrl;
+    document.getElementById("rsvp-deadline").textContent = CONFIG_FIESTA.fechaLimiteConfirmacion;
+    document.getElementById("alias-text").textContent = CONFIG_FIESTA.aliasBancario;
+
+    // Cuenta regresiva
+    const targetDate = new Date(CONFIG_FIESTA.fechaISO).getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+
+      document.getElementById("days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Música ambiental sintetizada
+    let audioCtx = null;
+    let isPlaying = false;
+    let noteInterval = null;
+
+    function startAmbientMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      isPlaying = true;
+      document.getElementById("music-toggle").textContent = "🔊";
+
+      const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63];
+      let step = 0;
+
+      noteInterval = setInterval(() => {
+        if (!isPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = notes[step % notes.length];
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 2.3);
+        step++;
+      }, 1400);
+    }
+
+    function stopAmbientMusic() {
+      isPlaying = false;
+      clearInterval(noteInterval);
+      document.getElementById("music-toggle").textContent = "🔇";
+    }
+
+    document.getElementById("enter-btn").addEventListener("click", () => {
+      document.getElementById("welcome-overlay").classList.add("hidden");
+      startAmbientMusic();
+    });
+
+    document.getElementById("music-toggle").addEventListener("click", () => {
+      if (isPlaying) stopAmbientMusic();
+      else startAmbientMusic();
+    });
+
+    // Enviar confirmación a WhatsApp
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const status = document.getElementById("guest-attendance").value;
+      const song = document.getElementById("guest-song").value.trim();
+
+      let message = `Hola! Soy *${name}*.\nConfirmación para los 18 de ${CONFIG_FIESTA.nombre}: *${status}*`;
+      if (song) message += `\n🎵 Canción sugerida: ${song}`;
+
+      const waUrl = `https://wa.me/${CONFIG_FIESTA.whatsappNumero}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    });
+
+    // Modal Alias
+    const modal = document.getElementById("alias-modal");
+    document.getElementById("open-alias-btn").addEventListener("click", () => modal.classList.add("active"));
+    document.getElementById("close-alias-btn").addEventListener("click", () => modal.classList.remove("active"));
+    document.getElementById("copy-alias-btn").addEventListener("click", () => {
+      navigator.clipboard.writeText(CONFIG_FIESTA.aliasBancario);
+      const btn = document.getElementById("copy-alias-btn");
+      btn.textContent = "¡ALIAS COPIADO!";
+      setTimeout(() => (btn.textContent = "COPIAR ALIAS"), 2000);
+    });
+
+    // Partículas plateadas animadas
+    const canvas = document.getElementById("sparkle-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.5,
+        speedY: Math.random() * 0.6 + 0.2,
+        alpha: Math.random() * 0.8 + 0.2
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(225, 230, 240, ${p.alpha})`;
+        ctx.fill();
+        p.y -= p.speedY;
+        if (p.y < 0) {
+          p.y = canvas.height;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
